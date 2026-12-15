@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio Física 102 - FICAM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="pantalla-login">
+        <header class="barra-superior">
+            <img src="assets/logo-ficam.jpg" alt="Logo FICAM" class="logo-ficam-top">
+            <h1 class="titulo-facultad">FACULTAD DE INGENIERÍA Y<br>CIENCIAS APLICADAS MECATRÓNICAS</h1>
+            <div class="bloque-usfx">
+                <img src="assets/logo-usfx.png" alt="Logo USFX">
+            </div>
+        </header>
+
+        <main class="fondo-edificio">
+            <div class="tarjeta-login">
+                <img src="assets/logo-ficam.jpg" alt="FICAM" class="logo-ficam-card">
+                <h2>Acceso al laboratorio</h2>
+                <p>Plataforma de simulación y análisis experimental</p>
+
+                <form id="form-login">
+                    <div class="campo-icono">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a677d" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <input type="text" id="usuario" placeholder="Usuario institucional" required>
+                    </div>
+                    <div class="campo-icono">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a677d" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        <input type="password" id="clave" placeholder="Contraseña" required>
+                        <button type="button" id="btn-ver-clave" title="Mostrar contraseña">
+                            <svg id="icono-ojo" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5a677d"
+                                stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="mensaje-error"></p>
+                    <button type="submit" class="btn-ingresar">↪ INICIAR SESIÓN</button>
+                </form>
+
+                <div class="pie-tarjeta">Acceso para estudiantes y docentes</div>
+            </div>
+        </main>
+
+        <footer class="barra-inferior">
+            FICAM · USFX &nbsp;|&nbsp; Laboratorio virtual
+        </footer>
+    </div>
+
+    <div id="pantalla-selector" style="display: none;">
+        <header class="barra-superior">
+            <img src="assets/logo-ficam.jpg" alt="Logo FICAM" class="logo-ficam-top">
+            <h1 class="titulo-facultad">LABORATORIO VIRTUAL · FÍSICA 102</h1>
+            <button id="btn-salir" class="btn-cerrar">Cerrar sesión</button>
+        </header>
+
+        <main class="fondo-selector">
+            <div class="caja-bienvenida">
+                <h2>Bienvenido al Laboratorio Virtual</h2>
+                <p>Seleccione el modelo experimental para iniciar</p>
+                <div class="opciones-modelo">
+                    <button class="card-modelo" onclick="abrirEnsayo('tension')">
+                        <span class="icono-modelo">⬇️</span>
+                        <h3>Ensayo por Tensión</h3>
+                        <p>Estiramiento axial con pesas suspendidas y análisis de límite elástico.</p>
+                    </button>
+                    <button class="card-modelo" onclick="abrirEnsayo('compresion')">
+                        <span class="icono-modelo">🗜️</span>
+                        <h3>Ensayo por Compresión</h3>
+                        <p>Compresión guiada por varillas con control de altura sólida.</p>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="pantalla-lab" style="display: none;">
+        <header class="barra-superior">
+            <img src="assets/logo-ficam.jpg" alt="Logo FICAM" class="logo-ficam-top">
+            <h2 id="titulo-ensayo" class="titulo-facultad">Ensayo Experimental · Física 102</h2>
+            <div style="display:flex; gap:8px;">
+                <button type="button" id="btn-abrir-guia" class="btn-mini">📖 Guía Teórica</button>
+                <button id="btn-volver-inicio" class="btn-ingresar" style="width:auto; padding:8px 16px;">⬅ Cambiar
+                    modelo</button>
+            </div>
+        </header>
+
+        <!-- PANTALLA 1: CONTROLES, SIMULACIÓN AMPLIADA Y TABLA COMPACTA -->
+        <div class="lab-grid">
+            <section class="panel-lab">
+                <h3>⚙️ Configuración del Resorte</h3>
+                <label>Material del alambre:
+                    <select id="material">
+                        <option value="acero_carbono">Acero al carbono (G = 79.3 GPa)</option>
+                        <option value="acero_inox">Acero inoxidable (G = 77.2 GPa)</option>
+                        <option value="bronce">Bronce fosforoso (G = 41.4 GPa)</option>
+                        <option value="cobre_berilio">Cobre berilio (G = 48.0 GPa)</option>
+                    </select>
+                </label>
+
+                <div class="control-dual">
+                    <span>Largo inicial L₀ (cm):</span>
+                    <div class="fila-input">
+                        <input type="range" id="largo-inicial" min="1.0" max="25.0" step="0.1" value="15.0">
+                        <input type="number" id="num-largo" min="1.0" max="25.0" step="0.1" value="15.0">
+                    </div>
+                </div>
+
+                <div class="control-dual">
+                    <span>Grosor alambre d (mm):</span>
+                    <div class="fila-input">
+                        <input type="range" id="grosor" min="0.5" max="4.0" step="0.1" value="1.0">
+                        <input type="number" id="num-grosor" min="0.5" max="4.0" step="0.1" value="1.0">
+                    </div>
+                </div>
+
+                <div class="control-dual">
+                    <span>Diámetro resorte D (mm):</span>
+                    <div class="fila-input">
+                        <input type="range" id="diametro" min="10.0" max="40.0" step="0.1" value="20.0">
+                        <input type="number" id="num-diametro" min="10.0" max="40.0" step="0.1" value="20.0">
+                    </div>
+                </div>
+
+                <div class="control-dual">
+                    <span>Espiras activas (N):</span>
+                    <div class="fila-input">
+                        <input type="range" id="espiras" min="10" max="50" step="1" value="25">
+                        <input type="number" id="num-espiras" min="10" max="50" step="1" value="25">
+                    </div>
+                </div>
+
+                <label>Masa aplicada (gramos):
+                    <input type="number" id="masa" min="0" max="10000" step="10" value="100">
+                </label>
+
+                <div class="caja-pmi">
+                    <span>🛡️ <strong>PMI (Peso Máximo Ideal):</strong> <strong id="val-pmi">903 g</strong></span>
+                    <small>Carga límite segura antes de deformar o dañar el resorte.</small>
+                </div>
+
+                <div class="checks-lab">
+                    <label><input type="checkbox" id="ver-vectores"> Mostrar vectores de fuerza</label>
+                    <label><input type="checkbox" id="ver-equilibrio" checked> Mostrar línea de posición inicial
+                        (L₀)</label>
+                    <label><input type="checkbox" id="ver-final" checked> Mostrar línea de posición final (L)</label>
+                </div>
+
+                <button id="btn-simular" class="btn-secundario">▶ Simular</button>
+                <button id="btn-registrar" class="btn-ingresar">➕ Registrar dato en tabla</button>
+                <button id="btn-reiniciar" class="btn-cerrar" style="width:100%; margin-top:6px;">↻ Reiniciar
+                    ensayo</button>
+            </section>
+
+            <!-- COLUMNA CENTRAL AMPLIADA (SOLO SIMULACIÓN) -->
+            <section class="panel-lab centro-sim">
+                <div id="alerta-estado" class="alerta-resorte" style="display:none;"></div>
+                <div class="barra-camara-3d">
+                    <button type="button" id="btn-vista-frontal" class="btn-mini">🎯 Centrar vista</button>
+                    <button type="button" id="btn-vista-3d" class="btn-mini">🔄 Ángulo 3D</button>
+                    <button type="button" id="btn-vista-superior" class="btn-mini">⬇️ Vista superior</button>
+                    <span class="ayuda-raton">🖱️ Arrastra: girar · Rueda: zoom · Clic derecho: mover</span>
+                </div>
+                <div id="contenedor-3d"></div>
+            </section>
+
+            <!-- COLUMNA DERECHA COMPACTA -->
+            <section class="panel-lab">
+                <div class="tarjeta-resultado-principal">
+                    <div>
+                        <span>CONSTANTE ELÁSTICA (k)</span>
+                        <h2><strong id="res-k">49.56</strong> N/m</h2>
+                    </div>
+                    <div class="mini-metricas">
+                        <p>Deformación ΔL: <strong id="res-dl">0.0197 m</strong></p>
+                        <p>Oscilaciones: <strong id="res-osc">0</strong></p>
+                        <p>Gravedad (Sucre): <strong>9.78 m/s²</strong></p>
+                    </div>
+                </div>
+
+                <div class="cabecera-tabla">
+                    <h3>📋 Datos Experimentales</h3>
+                    <button id="btn-csv" class="btn-mini">⬇ CSV</button>
+                </div>
+                <div class="tabla-scroll">
+                    <table class="tabla-fisica">
+                        <thead>
+                            <tr>
+                                <th>N°</th>
+                                <th>m (g)</th>
+                                <th>L (cm)</th>
+                                <th>ΔL (m)</th>
+                                <th>F (N)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla"></tbody>
+                    </table>
+                </div>
+                <p class="aviso-scroll">⬇ Desliza hacia abajo para ver la gráfica</p>
+            </section>
+        </div>
+
+        <!-- PANTALLA 2: GRÁFICA DE ALTA RESOLUCIÓN CON PROYECCIONES Y MÍNIMOS CUADRADOS -->
+        <section class="seccion-grafica-inferior">
+            <div class="panel-lab">
+                <div class="barra-grafica">
+                    <div>
+                        <h3>📈 Curva Experimental: Fuerza vs. Deformación</h3>
+                        <p class="unidades-grafica">Unidades: <strong>Eje Y = Fuerza aplicada [N]</strong> &nbsp;|&nbsp;
+                            <strong>Eje X = Deformación ΔL [m]</strong>
+                        </p>
+                    </div>
+                    <div class="controles-zoom">
+                        <span id="lbl-zoom">Zoom: 100%</span>
+                        <button id="btn-zoom-out" class="btn-mini">🔍− Alejar</button>
+                        <button id="btn-zoom-in" class="btn-mini">🔍+ Acercar</button>
+                        <button id="btn-zoom-reset" class="btn-mini">⟲ 100%</button>
+                        <button id="btn-descargar-grafica" class="btn-ingresar" style="width:auto; padding:6px 12px;">🖼
+                            Guardar PNG</button>
+                    </div>
+                </div>
+
+                <div class="opciones-grafica-bar">
+                    <label><input type="checkbox" id="ver-puntos-exactos" checked> Mostrar puntos exactos y líneas
+                        segmentadas a los ejes</label>
+                    <label><input type="checkbox" id="ver-minimos-cuadrados" checked> Ajuste lineal por Mínimos
+                        Cuadrados</label>
+                    <span id="info-regresion" class="badge-regresion">Registra al menos 2 datos para calcular Mínimos
+                        Cuadrados</span>
+                </div>
+
+                <div class="contenedor-canvas-grafica">
+                    <canvas id="canvas-grafica"></canvas>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div id="modal-guia" class="modal-fondo" style="display:none;">
+        <div class="modal-caja">
+            <div class="modal-cabecera">
+                <h3>📖 Guía de Laboratorio · Ley de Hooke (Física 102)</h3>
+                <button type="button" id="btn-cerrar-guia" class="btn-cerrar"
+                    style="width:auto; padding:4px 10px;">✕</button>
+            </div>
+            <p><strong>1. Ley de Hooke:</strong> En el régimen elástico, la fuerza restauradora es proporcional a la
+                deformación: <code>F = k · ΔL</code>.</p>
+            <p><strong>2. Rigidez del resorte:</strong> Depende del módulo de corte del material (<code>G</code>),
+                grosor (<code>d</code>), diámetro (<code>D</code>) y espiras (<code>N</code>):
+                <code>k = (G · d⁴) / (8 · D³ · N)</code>.</p>
+            <p><strong>3. Procedimiento:</strong> Selecciona <em>Tensión</em> o <em>Compresión</em>, ajusta el resorte
+                sin superar el <strong>PMI</strong>, registra al menos 5 masas (<code>g = 9.78 m/s²</code> en Sucre) y
+                obtén <code>k</code> experimental mediante <strong>Mínimos Cuadrados</strong> en la gráfica inferior.
+            </p>
+        </div>
+    </div>
+    <script src="libs/three.min.js"></script>
+    <script src="libs/OrbitControls.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
